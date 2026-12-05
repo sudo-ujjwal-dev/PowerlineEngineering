@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102A43;
+  --color-navy-deep: #0B1F33;
+  --color-navy-light: #1E3A5F;
+  --color-electric: #1677D2;
+  --color-electric-hover: #1261AD;
+  --color-slate-ink: #263445;
+  --color-slate-muted: #52606D;
+  --color-surface-grey: #F4F6F8;
+  --color-border-hairline: #D9E2EC;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-slate-ink);
+    background-color: var(--color-surface-grey);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1677D2;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle engineering grid background for technical header/hero strips */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-engineering-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 42, 67, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 42, 67, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
