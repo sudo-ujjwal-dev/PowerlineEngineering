@@ -49,7 +49,7 @@ export function HomePage() {
   const featuredProjects = PROJECTS.slice(0, 3);
 
   return (
-    <>
+    <div className="home-page">
       <SeoHead
         title="Powerline Engineering Pvt. Ltd. | Electrical, EV Charging & Solar Engineering — Nepal"
         description="Powerline Engineering Pvt. Ltd. provides EV charger installation, LT electrical panels, MCB/MCCB/RCCB protection, chemical earthing, solar power, UPS/inverter systems, and AMC services in Pokhara, Mustang, and Nepal."
@@ -429,8 +429,25 @@ export function HomePage() {
                 <MapPin className="mt-0.5 h-4 w-4 text-[#1677D2]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#627D98] uppercase">Office Location</p>
-                  <p className="text-sm text-[#263445]">{COMPANY.placeholders.streetAddress}</p>
+                  <p className="text-sm text-[#263445]">Jalpa-Road, Pokhara-8, Kaski</p>
                 </div>
+              </div>
+
+              <div className="overflow-hidden rounded-lg border border-[#D9E2EC] bg-white">
+                <iframe
+                  title="Powerline Engineering office location on Google Maps"
+                  src="https://www.google.com/maps?q=28.2117901%2C83.9824295&z=17&output=embed"
+                  className="block h-56 w-full border-0"
+                  loading="lazy"
+                />
+                <a
+                  href="https://www.google.com/maps/place/28%C2%B012'42.4%22N+83%C2%B058'56.8%22E/@28.2117195,83.981516,18.3z/data=!4m4!3m3!8m2!3d28.2117901!4d83.9824295?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-4 py-3 text-sm font-semibold text-[#1677D2] hover:underline"
+                >
+                  Open location in Google Maps
+                </a>
               </div>
             </div>
           </div>
@@ -440,6 +457,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
