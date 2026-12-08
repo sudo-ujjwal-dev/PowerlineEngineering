@@ -39,8 +39,7 @@ export function ContactPage() {
             <div className="rounded-lg border border-[#D9E2EC] bg-white p-6">
               <h2 className="text-lg font-bold text-[#102A43]">Company Contact Information</h2>
               <p className="mt-1 text-xs text-[#627D98]">
-                Direct phone and WhatsApp are active; office street address, email, and hours show
-                placeholders until verified by management.
+                Contact our team using the details below. Business hours are pending confirmation.
               </p>
 
               <dl className="mt-6 space-y-5 text-sm">
@@ -48,9 +47,9 @@ export function ContactPage() {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1677D2]" aria-hidden="true" />
                   <div>
                     <dt className="text-xs font-semibold text-[#627D98] uppercase">
-                      Official Office Address (Placeholder)
+                      Office Address
                     </dt>
-                    <dd className="mt-0.5 text-[#263445]">{COMPANY.placeholders.streetAddress}</dd>
+                    <dd className="mt-0.5 text-[#263445]">{COMPANY.streetAddress}</dd>
                   </div>
                 </div>
 
@@ -97,16 +96,9 @@ export function ContactPage() {
                 <div className="flex items-start gap-3 border-t border-[#F0F4F8] pt-4">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#1677D2]" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs font-semibold text-[#627D98] uppercase">
-                      Official Email (Placeholder)
-                    </dt>
+                    <dt className="text-xs font-semibold text-[#627D98] uppercase">Email</dt>
                     <dd className="mt-0.5">
-                      <span className="font-medium text-[#102A43]">
-                        {COMPANY.placeholders.email}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-[#627D98]">
-                        {COMPANY.placeholders.emailStatusNote}
-                      </span>
+                      <span className="font-medium text-[#102A43]">{COMPANY.email}</span>
                     </dd>
                   </div>
                 </div>
@@ -157,20 +149,19 @@ export function ContactPage() {
               </div>
             </div>
 
-            {/* Verified Location Map Placeholder */}
+            {/* Location Map */}
             <div className="rounded-lg border border-dashed border-[#9FB3C8] bg-white p-6">
               <div className="flex items-center gap-2.5 text-[#102A43]">
                 <MapPin className="h-5 w-5 text-[#1677D2]" aria-hidden="true" />
-                <h3 className="text-sm font-bold">Business Location Map (Placeholder)</h3>
+                <h3 className="text-sm font-bold">Business Location Map</h3>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#52606D]">
-                To avoid displaying an inaccurate street pin, an interactive Google Map embed is
-                held back until Powerline Engineering Pvt. Ltd. confirms its exact verified office
-                address and coordinates in Pokhara, Nepal.
+                Office address is listed above. An interactive map pin will be added once the exact
+                GPS coordinates for the Pokhara office are confirmed.
               </p>
               <div className="mt-4 flex h-40 items-center justify-center rounded-md border border-[#D9E2EC] bg-[#F4F6F8] px-4 text-center">
                 <p className="font-mono text-xs text-[#627D98]">
-                  Map Embed Ready &mdash; Awaiting Verified Pokhara Coordinates
+                  Map Pin Pending Exact Coordinates
                 </p>
               </div>
             </div>

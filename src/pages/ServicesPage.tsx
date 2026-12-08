@@ -58,7 +58,7 @@ export function ServicesPage() {
               <div className="flex flex-col justify-between gap-4 border-b-2 border-[#102A43] pb-4 md:flex-row md:items-end">
                 <div>
                   <span className="font-mono text-xs font-semibold tracking-wider text-[#1677D2] uppercase">
-                    {group.code} &mdash; {group.label}
+                    {group.number} &mdash; {group.label}
                   </span>
                   <h2
                     id={`group-heading-${group.id}`}

@@ -162,7 +162,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[#BCCCDC]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />
-                <span>{COMPANY.placeholders.streetAddress}</span>
+                <span>{COMPANY.streetAddress}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />
@@ -172,12 +172,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />
-                <span>
-                  <span className="block text-white">{COMPANY.placeholders.email}</span>
-                  <span className="text-xs text-[#9FB3C8]">
-                    ({COMPANY.placeholders.emailStatusNote})
-                  </span>
-                </span>
+                <span className="text-white">{COMPANY.email}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />

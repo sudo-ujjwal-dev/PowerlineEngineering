@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -47,6 +48,43 @@ const WHY_CHOOSE_ITEMS = [
 export function HomePage() {
   const { openQuotationModal } = useQuotationModal();
   const featuredProjects = PROJECTS.slice(0, 3);
+  const serviceCardsRef = useRef<HTMLDivElement>(null);
+  const [revealedServiceGroups, setRevealedServiceGroups] = useState<Set<string>>(
+    () => new Set(),
+  );
+
+  useEffect(() => {
+    const cards = serviceCardsRef.current?.querySelectorAll('article[data-service-card]');
+    if (!cards?.length) return;
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      setRevealedServiceGroups(new Set(SERVICE_GROUPS.map((group) => group.id)));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const newlyRevealed: string[] = [];
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const groupId = entry.target.getAttribute('data-service-card');
+          observer.unobserve(entry.target);
+          if (groupId) newlyRevealed.push(groupId);
+        }
+
+        if (newlyRevealed.length > 0) {
+          setRevealedServiceGroups((current) => new Set([...current, ...newlyRevealed]));
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="home-page">
@@ -61,16 +99,22 @@ export function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           {/* Left Column */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-xs">
+            <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-gradient-to-r from-white/10 to-white/5 px-3.5 py-2.5 shadow-sm shadow-black/10 backdrop-blur-md">
               <img
                 src="/assets/logo.png"
                 alt="Powerline Engineering Logo"
-                width={28}
-                height={28}
-                className="h-7 w-7 rounded-full bg-white object-cover"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full border border-white/50 bg-white object-cover"
               />
-              <span className="font-mono text-xs font-medium tracking-wide text-[#D9E2EC]">
-                {COMPANY.name} &bull; Pokhara, Nepal
+              <span className="flex flex-col gap-0.5">
+                <span className="text-sm font-semibold leading-tight tracking-normal text-white">
+                  {COMPANY.name}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium leading-tight text-[#B9D4EA]">
+                  <MapPin className="h-3 w-3" aria-hidden="true" />
+                  Pokhara, Nepal
+                </span>
               </span>
             </div>
 
@@ -188,7 +232,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div ref={serviceCardsRef} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {SERVICE_GROUPS.map((group, idx) => {
             const groupImages = [
               '/assets/images/photo-1.webp',
@@ -199,7 +243,13 @@ export function HomePage() {
             return (
               <article
                 key={group.id}
-                className="group grid grid-cols-1 overflow-hidden rounded-lg border border-[#D9E2EC] bg-white transition hover:border-[#1677D2] sm:grid-cols-12"
+                data-service-card={group.id}
+                style={{ transitionDelay: `${idx * 100}ms` }}
+                className={`group grid grid-cols-1 overflow-hidden rounded-lg border border-[#D9E2EC] bg-white transition-all duration-700 ease-out hover:border-[#1677D2] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none sm:grid-cols-12 ${
+                  revealedServiceGroups.has(group.id)
+                    ? 'translate-y-0 scale-100 opacity-100'
+                    : 'translate-y-4 scale-[0.98] opacity-0'
+                }`}
               >
                 <div className="sm:col-span-5">
                   <img
@@ -213,7 +263,7 @@ export function HomePage() {
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-semibold text-[#1677D2]">
-                        {group.code}
+                        {group.number}
                       </span>
                       <span className="rounded bg-[#F0F4F8] px-2 py-0.5 font-mono text-[11px] font-medium text-[#486581]">
                         {group.label}

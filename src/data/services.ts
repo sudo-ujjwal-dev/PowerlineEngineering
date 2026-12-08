@@ -6,7 +6,7 @@ export type ServiceGroupId =
 
 export interface ServiceGroup {
   id: ServiceGroupId;
-  code: string;
+  number: number;
   label: string;
   title: string;
   summary: string;
@@ -39,7 +39,7 @@ export interface EngineeringService {
 export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: 'ev-charging',
-    code: 'DIV-01',
+    number: 1,
     label: 'EV CHARGING SOLUTIONS',
     title: 'EV Charging Solutions',
     summary:
@@ -48,7 +48,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     id: 'electrical',
-    code: 'DIV-02',
+    number: 2,
     label: 'ELECTRICAL SOLUTIONS',
     title: 'Electrical Solutions',
     summary:
@@ -61,7 +61,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     id: 'solar-backup',
-    code: 'DIV-03',
+    number: 3,
     label: 'SOLAR & BACKUP',
     title: 'Solar & Backup',
     summary:
@@ -70,7 +70,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     id: 'maintenance',
-    code: 'DIV-04',
+    number: 4,
     label: 'MAINTENANCE & REPAIR',
     title: 'Maintenance & Repair',
     summary:
