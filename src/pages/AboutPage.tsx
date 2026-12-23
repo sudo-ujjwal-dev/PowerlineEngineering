@@ -72,13 +72,10 @@ export function AboutPage() {
             <div className="rounded-lg border border-[#D9E2EC] bg-white p-6">
               <h3 className="text-lg font-bold text-[#102A43]">Company Background</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#52606D]">
-                Founded as a specialized engineering startup, Powerline Engineering Pvt. Ltd. brings
-                practical field expertise across emerging electric mobility infrastructure and core
-                low-tension electrical systems — including work in Pokhara and Mustang.
-              </p>
-              <p className="mt-3 rounded border border-dashed border-[#CBD2D9] bg-[#F4F6F8] px-3.5 py-2.5 text-xs text-[#486581]">
-                <strong>Profile Placeholder:</strong> Official incorporation year, leadership
-                profiles, and verified statutory registration details ({COMPANY.placeholders.registrationNote}) will be updated here once provided by company management.
+                Founded as a specialized engineering company in Pokhara, Powerline Engineering Pvt.
+                Ltd. brings practical field expertise across emerging electric mobility
+                infrastructure and core low-tension electrical systems — including deployments
+                across Pokhara and Mustang.
               </p>
             </div>
           </div>

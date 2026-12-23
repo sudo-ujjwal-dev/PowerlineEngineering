@@ -79,7 +79,7 @@ export function HomePage() {
           setRevealedServiceGroups((current) => new Set([...current, ...newlyRevealed]));
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0.01, rootMargin: '80px 0px' },
     );
 
     cards.forEach((card) => observer.observe(card));
@@ -99,21 +99,21 @@ export function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           {/* Left Column */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-gradient-to-r from-white/10 to-white/5 px-3.5 py-2.5 shadow-sm shadow-black/10 backdrop-blur-md">
+            <div className="inline-flex items-center gap-4 rounded-2xl border border-white/20 bg-gradient-to-r from-white/12 to-white/5 px-4 py-3 shadow-md shadow-black/15 backdrop-blur-md">
               <img
                 src="/assets/logo.png"
-                alt="Powerline Engineering Logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-full border border-white/50 bg-white object-cover"
+                alt="Powerline Engineering Pvt. Ltd. Logo"
+                width={96}
+                height={96}
+                className="h-20 w-20 shrink-0 rounded-full border-2 border-white/60 bg-white object-contain shadow-sm sm:h-24 sm:w-24"
               />
-              <span className="flex flex-col gap-0.5">
-                <span className="text-sm font-semibold leading-tight tracking-normal text-white">
+              <span className="flex flex-col gap-1">
+                <span className="text-base font-extrabold leading-tight tracking-tight text-white sm:text-xl">
                   {COMPANY.name}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium leading-tight text-[#B9D4EA]">
-                  <MapPin className="h-3 w-3" aria-hidden="true" />
-                  Pokhara, Nepal
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium leading-tight text-[#B9D4EA] sm:text-sm">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#63B3ED]" aria-hidden="true" />
+                  {COMPANY.streetAddress} &bull; Nepal
                 </span>
               </span>
             </div>
@@ -227,7 +227,7 @@ export function HomePage() {
             to="/services"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1677D2] transition hover:text-[#102A43]"
           >
-            Explore all 8 confirmed services
+            Explore all 8 engineering services
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -422,9 +422,6 @@ export function HomePage() {
                     {project.shortDescription}
                   </p>
                 </div>
-                <p className="mt-4 border-t border-[#F0F4F8] pt-3 text-[11px] text-[#627D98]">
-                  {project.recordNote}
-                </p>
               </div>
             </article>
           ))}
@@ -479,19 +476,19 @@ export function HomePage() {
                 <MapPin className="mt-0.5 h-4 w-4 text-[#1677D2]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#627D98] uppercase">Office Location</p>
-                  <p className="text-sm text-[#263445]">Jalpa-Road, Pokhara-8, Kaski</p>
+                  <p className="text-sm text-[#263445]">{COMPANY.streetAddress}</p>
                 </div>
               </div>
 
               <div className="overflow-hidden rounded-lg border border-[#D9E2EC] bg-white">
                 <iframe
                   title="Powerline Engineering office location on Google Maps"
-                  src="https://www.google.com/maps?q=28.2117901%2C83.9824295&z=17&output=embed"
+                  src={COMPANY.mapEmbedUrl}
                   className="block h-56 w-full border-0"
                   loading="lazy"
                 />
                 <a
-                  href="https://www.google.com/maps/place/28%C2%B012'42.4%22N+83%C2%B058'56.8%22E/@28.2117195,83.981516,18.3z/data=!4m4!3m3!8m2!3d28.2117901!4d83.9824295?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                  href={COMPANY.mapLinkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block px-4 py-3 text-sm font-semibold text-[#1677D2] hover:underline"

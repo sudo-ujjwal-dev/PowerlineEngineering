@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, Info, MapPin } from 'lucide-react';
+import { FileText, MapPin } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
 import { SeoHead } from '../components/SeoHead';
 import { useQuotationModal } from '../components/QuotationContext';
@@ -32,18 +32,6 @@ export function ProjectsPage() {
       />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        {/* Transparent Placeholder Disclosure */}
-        <div className="mb-8 flex items-start gap-3 rounded-lg border border-[#BCCCDC] bg-white p-4 text-sm text-[#263445]">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#1677D2]" aria-hidden="true" />
-          <p className="leading-relaxed">
-            <strong>Portfolio Transparency Notice:</strong> Entries below showcase authentic site
-            photographs from Powerline Engineering’s field work in <strong>Pokhara</strong> and{' '}
-            <strong>Mustang</strong>. Client names, handover dates, budgets, and detailed technical
-            specifications are intentionally omitted and labelled as sample records until formally
-            approved for publication.
-          </p>
-        </div>
-
         {/* Location Filter */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by location">
@@ -93,11 +81,6 @@ export function ProjectsPage() {
                   <MapPin className="h-3.5 w-3.5 text-[#63B3ED]" aria-hidden="true" />
                   {project.location}
                 </span>
-                {project.isSampleRecord && (
-                  <span className="absolute right-3 top-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#102A43] uppercase">
-                    Sample Record
-                  </span>
-                )}
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
@@ -111,10 +94,7 @@ export function ProjectsPage() {
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-3 border-t border-[#F0F4F8] pt-4">
-                  <p className="text-[11px] leading-relaxed text-[#627D98]">
-                    {project.recordNote}
-                  </p>
+                <div className="mt-5 border-t border-[#F0F4F8] pt-4">
                   <button
                     type="button"
                     onClick={() =>

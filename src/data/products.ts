@@ -15,7 +15,7 @@ export interface ProductItem {
   shortDescription: string;
   image: string;
   imageAlt: string;
-  placeholderNote: string;
+  availabilityNote: string;
 }
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -38,7 +38,7 @@ export const PRODUCTS: ProductItem[] = [
       'Floor-mounted dual-gun and single-gun DC fast chargers suitable for highway stations, hospitality hubs, and commercial fleets. Available with full installation.',
     image: '/assets/images/photo-18.webp',
     imageAlt: 'Commercial DC EV fast charger cabinet showing internal power electronics',
-    placeholderNote: 'Catalogue placeholder — enquire for available kW ratings, connector types & brand stock.',
+    availabilityNote: 'Supply & turnkey installation — request a quote for kW ratings and specs.',
   },
   {
     id: 'ac-wallbox-ev-charger',
@@ -48,7 +48,7 @@ export const PRODUCTS: ProductItem[] = [
       'Compact AC charging units for hotels, offices, and residential parking with dedicated MCB/RCCB protection and earthing integration.',
     image: '/assets/images/photo-24.webp',
     imageAlt: 'Outdoor pedestal EV charger installation in Mustang',
-    placeholderNote: 'Catalogue placeholder — enquire for single/three-phase ratings & lead times.',
+    availabilityNote: 'Available in single-phase & three-phase models with site installation.',
   },
   {
     id: 'mccb-switchgear',
@@ -58,7 +58,7 @@ export const PRODUCTS: ProductItem[] = [
       'Molded Case Circuit Breakers for main LT incomers and heavy industrial/EV feeders, providing reliable thermal-magnetic overload and short-circuit protection.',
     image: '/assets/images/photo-5.webp',
     imageAlt: '3-pole 800A MCCB switchgear installed inside distribution enclosure',
-    placeholderNote: 'Catalogue placeholder — enquire for ampere ratings, breaking capacity & brands.',
+    availabilityNote: 'Enquire for ampere ratings, breaking capacity (kA) & brand options.',
   },
   {
     id: 'mcb-rccb-rcbo-spd',
@@ -68,7 +68,7 @@ export const PRODUCTS: ProductItem[] = [
       'DIN-rail modular circuit breakers, earth-leakage breakers, combined RCBOs, and AC surge arresters for safe residential and commercial distribution.',
     image: '/assets/images/photo-8.webp',
     imageAlt: 'Distribution enclosure fitted with MCBs, RCCB, and AC surge protection devices',
-    placeholderNote: 'Catalogue placeholder — enquire for pole configurations, sensitivity (mA) & availability.',
+    availabilityNote: 'Enquire for pole configurations, sensitivity (mA) & bulk supply.',
   },
   {
     id: 'lt-distribution-panel',
@@ -78,7 +78,7 @@ export const PRODUCTS: ProductItem[] = [
       'Powder-coated indoor/outdoor LT panels with color-coded R-Y-B copper busbars, incomer MCCB bays, and modular outgoing feeder banks.',
     image: '/assets/images/photo-10.webp',
     imageAlt: 'Custom LT panel with three-phase copper busbars and outgoing breakers',
-    placeholderNote: 'Catalogue placeholder — built to project load schedule; enquire for custom specs.',
+    availabilityNote: 'Fabricated to project load schedule — request a custom panel quote.',
   },
   {
     id: 'solar-pv-modules',
@@ -88,7 +88,7 @@ export const PRODUCTS: ProductItem[] = [
       'Photovoltaic modules, galvanized mounting structures, DC combiner protection, and weatherproof PV cabling for rooftop and institutional solar plants.',
     image: '/assets/images/video-17-poster.webp',
     imageAlt: 'Rooftop solar photovoltaic array and junction wiring',
-    placeholderNote: 'Catalogue placeholder — enquire for wattage, panel technology & warranty details.',
+    availabilityNote: 'Enquire for module wattage, mounting design & complete PV packages.',
   },
   {
     id: 'commercial-online-ups',
@@ -98,7 +98,7 @@ export const PRODUCTS: ProductItem[] = [
       'Pure sine-wave inverters, solar Power Conditioning Units (PCU), and high-capacity online UPS systems for zero-transfer-time critical loads.',
     image: '/assets/images/photo-16.webp',
     imageAlt: 'Online UPS unit paired with solar tubular battery bank',
-    placeholderNote: 'Catalogue placeholder — enquire for kVA capacities, phase options & supported banks.',
+    availabilityNote: 'Enquire for kVA capacities, phase options & battery pairing.',
   },
   {
     id: 'tubular-smf-batteries',
@@ -108,7 +108,7 @@ export const PRODUCTS: ProductItem[] = [
       'Deep-cycle tall tubular solar/inverter batteries and commercial backup batteries engineered for high cycle life and consistent discharge performance.',
     image: '/assets/images/photo-2.webp',
     imageAlt: 'Tall tubular battery bank connected to solar PCU inverter',
-    placeholderNote: 'Catalogue placeholder — enquire for Ah ratings, brand options & rack packages.',
+    availabilityNote: 'Enquire for Ah ratings, brand availability & multi-tier rack setups.',
   },
   {
     id: 'chemical-earthing-kit',
@@ -118,6 +118,6 @@ export const PRODUCTS: ProductItem[] = [
       'Copper-bonded earthing rods, conductive ground enhancement chemical compound, clamps, and pit chamber covers for stable low earth resistance.',
     image: '/assets/images/photo-31.webp',
     imageAlt: 'Installed copper earthing rod and chamber inspection pit',
-    placeholderNote: 'Catalogue placeholder — enquire for rod length/diameter & complete pit installation.',
+    availabilityNote: 'Available as material supply or complete pit excavation & installation.',
   },
 ];

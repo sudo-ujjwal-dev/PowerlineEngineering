@@ -73,29 +73,29 @@ export function Header() {
       {/* Primary Navigation Bar */}
       <div className="bg-white/95 backdrop-blur-md">
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-200 sm:px-6 ${
-            scrolled ? 'h-24' : 'h-28'
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 transition-all duration-200 sm:px-6 ${
+            scrolled ? 'h-20 sm:h-24' : 'h-24 sm:h-28'
           }`}
         >
           <Link
             to="/"
-            className="flex items-center gap-3.5 rounded-md focus-visible:outline-none"
+            className="flex shrink-0 items-center gap-3.5 rounded-md focus-visible:outline-none sm:gap-4"
             aria-label={`${COMPANY.name} — Home`}
           >
             <img
               src="/assets/logo.png"
               alt="Powerline Engineering Pvt. Ltd. Logo"
-              width={80}
-              height={80}
-              className={`rounded-full border border-[#D9E2EC] bg-white object-cover transition-all duration-200 ${
-                scrolled ? 'h-16 w-16' : 'h-18 w-18'
+              width={88}
+              height={88}
+              className={`shrink-0 rounded-full border border-[#D9E2EC] bg-white object-contain shadow-xs transition-all duration-200 ${
+                scrolled ? 'h-14 w-14 sm:h-16 sm:w-16' : 'h-16 w-16 sm:h-20 sm:w-20'
               }`}
             />
             <div className="leading-tight">
-              <span className="block text-sm font-extrabold tracking-tight text-[#102A43] sm:text-base">
+              <span className="block text-base font-extrabold tracking-tight text-[#102A43] sm:text-lg xl:text-xl">
                 POWERLINE ENGINEERING
               </span>
-              <span className="block font-mono text-[10px] font-medium tracking-normal text-[#486581] uppercase sm:text-[11px]">
+              <span className="mt-0.5 block font-mono text-[11px] font-medium tracking-wide text-[#486581] uppercase sm:text-xs">
                 Pvt. Ltd. &bull; Pokhara, Nepal
               </span>
             </div>
@@ -109,7 +109,7 @@ export function Header() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-3.5 py-3 text-base font-semibold transition ${
+                  `rounded-lg px-3 py-2.5 text-[15px] font-semibold transition ${
                     isActive
                       ? 'bg-[#F0F4F8] text-[#1677D2]'
                       : 'text-[#263445] hover:bg-[#F4F6F8] hover:text-[#102A43]'

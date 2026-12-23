@@ -34,12 +34,13 @@ export function ContactPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Left Column: Contact Details & Map Placeholder */}
+          {/* Left Column: Contact Details & Office Map */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-lg border border-[#D9E2EC] bg-white p-6">
               <h2 className="text-lg font-bold text-[#102A43]">Company Contact Information</h2>
               <p className="mt-1 text-xs text-[#627D98]">
-                Contact our team using the details below. Business hours are pending confirmation.
+                Reach our Pokhara office directly by phone, WhatsApp, or email, or visit us at{' '}
+                {COMPANY.streetAddress}.
               </p>
 
               <dl className="mt-6 space-y-5 text-sm">
@@ -66,9 +67,6 @@ export function ContactPage() {
                       >
                         {COMPANY.phoneDisplay}
                       </a>
-                      <span className="mt-0.5 block text-xs text-[#627D98]">
-                        (Optional office landline placeholder if different)
-                      </span>
                     </dd>
                   </div>
                 </div>
@@ -98,7 +96,12 @@ export function ContactPage() {
                   <div>
                     <dt className="text-xs font-semibold text-[#627D98] uppercase">Email</dt>
                     <dd className="mt-0.5">
-                      <span className="font-medium text-[#102A43]">{COMPANY.email}</span>
+                      <a
+                        href={`mailto:${COMPANY.email}`}
+                        className="font-medium text-[#102A43] hover:text-[#1677D2] hover:underline"
+                      >
+                        {COMPANY.email}
+                      </a>
                     </dd>
                   </div>
                 </div>
@@ -107,9 +110,9 @@ export function ContactPage() {
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#1677D2]" aria-hidden="true" />
                   <div>
                     <dt className="text-xs font-semibold text-[#627D98] uppercase">
-                      Business Hours (Placeholder)
+                      Business Hours
                     </dt>
-                    <dd className="mt-0.5 text-[#263445]">{COMPANY.placeholders.businessHours}</dd>
+                    <dd className="mt-0.5 text-[#263445]">{COMPANY.businessHours}</dd>
                   </div>
                 </div>
               </dl>
@@ -122,55 +125,60 @@ export function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Powerline Engineering Facebook Page"
-                    className="inline-flex items-center gap-2 rounded-md border border-[#CBD2D9] px-3.5 py-2 text-xs font-semibold text-[#102A43] transition hover:border-[#1677D2] hover:text-[#1677D2]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#CBD2D9] text-[#1677D2] transition hover:border-[#1677D2] hover:bg-[#F0F7FF]"
                   >
-                    <FacebookIcon className="h-4 w-4 text-[#1677D2]" />
-                    Facebook
+                    <FacebookIcon className="h-4 w-4" />
                   </a>
                 ) : (
                   <span
                     role="img"
-                    aria-label="Facebook icon (company link pending)"
-                    title="Facebook page link pending — configure facebookUrl in src/data/company.ts"
-                    className="inline-flex items-center gap-2 rounded-md border border-dashed border-[#CBD2D9] px-3.5 py-2 text-xs font-medium text-[#52606D]"
+                    aria-label="Powerline Engineering Facebook"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#CBD2D9] text-[#1677D2]"
                   >
-                    <FacebookIcon className="h-4 w-4 text-[#1677D2]" />
-                    Facebook (Link Pending)
+                    <FacebookIcon className="h-4 w-4" />
                   </span>
                 )}
 
                 <button
                   type="button"
                   onClick={() => openQuotationModal()}
-                  className="inline-flex items-center rounded-md bg-[#102A43] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1677D2]"
+                  className="inline-flex items-center rounded-md bg-[#102A43] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1677D2]"
                 >
                   Quick Quote Modal
                 </button>
               </div>
             </div>
 
-            {/* Location Map */}
-            <div className="rounded-lg border border-dashed border-[#9FB3C8] bg-white p-6">
-              <div className="flex items-center gap-2.5 text-[#102A43]">
+            {/* Verified Office Location Map */}
+            <div className="overflow-hidden rounded-lg border border-[#D9E2EC] bg-white">
+              <div className="flex items-center gap-2.5 border-b border-[#F0F4F8] px-5 py-4 text-[#102A43]">
                 <MapPin className="h-5 w-5 text-[#1677D2]" aria-hidden="true" />
-                <h3 className="text-sm font-bold">Business Location Map</h3>
+                <div>
+                  <h3 className="text-sm font-bold">Office Location Map</h3>
+                  <p className="text-xs text-[#627D98]">{COMPANY.streetAddress}</p>
+                </div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#52606D]">
-                Office address is listed above. An interactive map pin will be added once the exact
-                GPS coordinates for the Pokhara office are confirmed.
-              </p>
-              <div className="mt-4 flex h-40 items-center justify-center rounded-md border border-[#D9E2EC] bg-[#F4F6F8] px-4 text-center">
-                <p className="font-mono text-xs text-[#627D98]">
-                  Map Pin Pending Exact Coordinates
-                </p>
-              </div>
+              <iframe
+                title="Powerline Engineering office location on Google Maps"
+                src={COMPANY.mapEmbedUrl}
+                className="block h-56 w-full border-0"
+                loading="lazy"
+              />
+              <a
+                href={COMPANY.mapLinkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block border-t border-[#F0F4F8] px-5 py-3 text-xs font-semibold text-[#1677D2] hover:underline"
+              >
+                Open location in Google Maps &rarr;
+              </a>
             </div>
           </div>
 
           {/* Right Column: Full Quotation Request Form */}
           <div
             id="quotation"
-            className="scroll-mt-24 rounded-lg border border-[#D9E2EC] bg-white p-6 shadow-xs sm:p-8 lg:col-span-7"
+            className="scroll-mt-36 rounded-lg border border-[#D9E2EC] bg-white p-6 shadow-xs sm:p-8 lg:col-span-7"
           >
             <div className="mb-6 border-b border-[#F0F4F8] pb-4">
               <p className="font-mono text-xs font-semibold tracking-widest text-[#1677D2] uppercase">

@@ -93,7 +93,7 @@ export function ProductsPage() {
                 </div>
 
                 <div className="mt-5 space-y-3 border-t border-[#F0F4F8] pt-4">
-                  <p className="text-[11px] text-[#627D98]">{product.placeholderNote}</p>
+                  <p className="text-[11px] text-[#627D98]">{product.availabilityNote}</p>
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       type="button"

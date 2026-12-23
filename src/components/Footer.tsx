@@ -27,17 +27,21 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <img
                 src="/assets/logo.png"
                 alt="Powerline Engineering Pvt. Ltd."
-                width={48}
-                height={48}
-                className="h-12 w-12 rounded-full border border-white/20 bg-white object-cover"
+                width={72}
+                height={72}
+                className="h-16 w-16 shrink-0 rounded-full border-2 border-white/25 bg-white object-contain shadow-sm sm:h-20 sm:w-20"
               />
               <div>
-                <h2 className="text-base font-bold text-white">{COMPANY.name}</h2>
-                <p className="font-mono text-xs text-[#9FB3C8]">Pokhara, Nepal</p>
+                <h2 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                  {COMPANY.name}
+                </h2>
+                <p className="mt-0.5 font-mono text-xs text-[#9FB3C8] sm:text-sm">
+                  {COMPANY.streetAddress}
+                </p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[#BCCCDC]">
@@ -64,7 +68,7 @@ export function Footer() {
               >
                 <Phone className="h-4 w-4" />
               </a>
-              {/* Client will populate COMPANY.facebookUrl in src/data/company.ts */}
+              {/* Official Facebook page link configured via COMPANY.facebookUrl */}
               {hasFacebookLink ? (
                 <a
                   href={COMPANY.facebookUrl}
@@ -78,9 +82,8 @@ export function Footer() {
               ) : (
                 <span
                   role="img"
-                  aria-label="Facebook page icon (URL to be added by company)"
-                  title="Facebook page link pending — update facebookUrl in src/data/company.ts"
-                  className="inline-flex h-10 w-10 cursor-default items-center justify-center rounded-md border border-white/15 bg-white/5 text-white/80"
+                  aria-label="Powerline Engineering Facebook"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white/90"
                 >
                   <FacebookIcon className="h-4 w-4" />
                 </span>
@@ -172,11 +175,16 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />
-                <span className="text-white">{COMPANY.email}</span>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="font-medium text-white hover:underline"
+                >
+                  {COMPANY.email}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1677D2]" aria-hidden="true" />
-                <span className="text-xs leading-relaxed">{COMPANY.placeholders.businessHours}</span>
+                <span className="text-xs leading-relaxed">{COMPANY.businessHours}</span>
               </li>
             </ul>
           </div>

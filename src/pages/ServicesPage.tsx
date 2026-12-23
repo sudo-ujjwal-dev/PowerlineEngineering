@@ -51,7 +51,7 @@ export function ServicesPage() {
             <section
               key={group.id}
               id={group.id}
-              className="scroll-mt-24 space-y-6"
+              className="scroll-mt-36 space-y-6"
               aria-labelledby={`group-heading-${group.id}`}
             >
               {/* Division Header */}
